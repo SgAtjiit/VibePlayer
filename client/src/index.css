@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #1db954;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: #0f0f0f;
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent text selection on buttons and interactive elements */
+button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Improve touch scrolling on mobile */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Hide scrollbar on mobile for cleaner look */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Accent color utility */
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.border-accent {
+  border-color: var(--accent);
+}
+
+.ring-accent {
+  --tw-ring-color: var(--accent);
+}
+
+/* Improve input styling on mobile */
+input[type="text"],
+input[type="search"] {
+  font-size: 16px; /* Prevents zoom on iOS */
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 768px) {
+  button, a {
+    min-height: 44px; /* iOS recommended touch target */
+  }
+}
+
+/* Queue reorder cursor */
+.cursor-grab {
+  cursor: grab;
+}
+
+.cursor-grabbing,
+.cursor-grab:active {
+  cursor: grabbing;
+}
+
+/* Smooth reordering animation */
+[data-framer-component-type="Reorder.Item"] {
+  transition: background-color 0.2s ease;
+}
